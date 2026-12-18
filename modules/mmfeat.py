@@ -100,7 +100,7 @@ class MMFeat(nn.Module):
         ]
 
     @torch.inference_mode()
-    def match_mmfeat(self, img10, img20, top_k=None):
+    def match_mmfeat(self, img10, img20, top_k=None, resize_img=False):
         """
         Sparse feature extractor and mutual nearest neighbor (MNN) matcher.
 
@@ -123,18 +123,16 @@ class MMFeat(nn.Module):
             max_dim = max(H, W)
             return target_size / max_dim
 
-        scale1 = get_upscale_factor(img10)
-        if isinstance(img10, np.ndarray):
+        if resize_img:
+            scale1 = get_upscale_factor(img10)
+            scale2 = get_upscale_factor(img20)
             img1_upscaled = cv2.resize(img10, (0, 0), fx=scale1, fy=scale1, interpolation=cv2.INTER_AREA)
-        else:
-            img1_upscaled = img10
-
-        scale2 = get_upscale_factor(img20)
-        if isinstance(img20, np.ndarray):
             img2_upscaled = cv2.resize(img20, (0, 0), fx=scale2, fy=scale2, interpolation=cv2.INTER_AREA)
         else:
+            img1_upscaled = img10
             img2_upscaled = img20
-
+            scale1, scale2 = 1, 1
+            
         img1 = self.parse_input(img1_upscaled)
         img2 = self.parse_input(img2_upscaled)
 

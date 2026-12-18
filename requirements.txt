@@ -1,3 +1,10 @@
 torch>=2.0.0
+torchvision>=0.15.0
 opencv-python>=4.5.0
 numpy>=1.21.0
+scipy>=1.9.0
+kornia>=0.7.0
+h5py>=3.7.0
+tqdm>=4.64.0
+tensorboard>=2.11.0
+poselib>=2.0.0
